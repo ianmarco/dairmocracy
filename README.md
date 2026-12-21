@@ -8,6 +8,12 @@
 **Somente Android e iOS** (Flutter). Funciona com aparelho de ar condicionado simulado, sem aparelho real, que pode ser inserido depois a depender de testes de compatibilidade de marcas e modelos.
 
 
+
+https://github.com/user-attachments/assets/ac2b640b-eb21-46a7-add3-d1d8217c4fcc
+
+
+
+
 ## Ambiente de desenvolvimento do usuário:
 - **Sistema:** Windows (versão 10.0.26200). **PC sem Wi-Fi** (só cabo de rede); o celular usa o Wi-Fi do mesmo roteador. Vai funcionar normalmente caso seu PC esteja conectado no Wi-Fi (sem cabo).
 - **Instalado pelo usuário, por conta própria, durante o projeto:**
