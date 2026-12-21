@@ -1,7 +1,7 @@
 ## Visão geral:
 **dAIRmocracy**: uma rede de votação para definir a temperatura de um ar-condicionado conectado. Só vota quem está no mesmo Wi-Fi do aparelho. Sem login. Resultado = média dos votos, com filtro de outliers.
 
-**Origem**: uma ideia que surgiu do cotidiano somado ao uso de criatividade nos pequenos detalhes da vida com a seguinte situação: Eu (Ian) estava em um calor insuportável em um transporte público quando pensei: - "Por quê apenas o motorista do transporte pode decidir a temperatura do ar condicionado, visto que a população paga pela viagem?". A princípio tratei como uma revolta bem humorada, mas percebi que essa mesma questão deve ser feita em diversos ambientes, como o escritório em que você trabalha ou aquela clássica briga de irmãos. O diferencial, além da ideia, foi aproveitar a limitação do sinal de wi-fi como um definidor do espaço, uma aplicação dos conceitos de engenharia de software e interação humano-computador, que seguiu o fluxo das condições do problema, dado que, se você está dentro do campo do sinal de wi-fi, você provavelmente estará dentro do campo deste maravilhoso aparelho chamado ar condicionado.
+**Origem**: uma ideia que surgiu do cotidiano somado ao uso de criatividade nos pequenos detalhes da vida com a seguinte situação: Eu (Ian) estava em um calor insuportável em um transporte público quando pensei: - "Por que apenas o motorista do transporte pode decidir a temperatura do ar condicionado, visto que a população paga pela viagem?". A princípio tratei como uma revolta bem humorada, mas percebi que essa mesma questão deve ser feita em diversos ambientes, como o escritório em que você trabalha ou aquela clássica briga de irmãos. O diferencial, além da ideia, foi aproveitar a limitação do sinal de wi-fi como um definidor do espaço, uma aplicação dos conceitos de engenharia de software e interação humano-computador, que seguiu o fluxo das condições do problema, dado que, se você está dentro do campo do sinal de wi-fi, você provavelmente estará dentro do campo deste maravilhoso aparelho chamado ar condicionado.
 
 **Feitura**: códigos escritos por IA; regras de negócio, concepções e aplicações de plataformas e praticidades, todas feitas por mim. Ps.: Escondi boa parte da documentação para facilitar a leitura.
 
@@ -13,7 +13,7 @@
 - **Instalado pelo usuário, por conta própria, durante o projeto:**
   - **pip** (instalador de pacotes do Python), para testar o hub no CMD — só é preciso para a dependência **opcional** `zeroconf`; o hub em si usa apenas a biblioteca padrão.
   - **Flutter SDK.**
-  - **Android Studio**, para o Flutter obter o Android SDK e aceitar as licenças. Não tive certeza de que era necessário (acho que as versões recentes já trazem a licença). Nota do assistente: não verificado; o que é certo é que compilar para Android exige o **Android SDK**, e o Android Studio é a forma usual de instalá-lo, porém, o assistente pode estar desatualizado. O `flutter doctor` é quem diz se algo falta.
+  - **Android Studio**, para o Flutter obter o Android SDK e aceitar as licenças. Não tive certeza de que era necessário (acho que as versões recentes já trazem a licença). O `flutter doctor` é quem diz se algo falta.
 - **Celular de teste disponível:** Samsung Galaxy J5 Prime (SM-G570). De fábrica usa **Android 6.0.1 (API 23)**; Crie compatibilidade com o seu teste.
 - **Android SDK Platform 37** passou a ser necessário (compileSdk 37 do plugin de notificações)
 - **Linguagem do hub:** Python 3 (executado no CMD); testado pelo assistente no 3.12.
@@ -37,12 +37,12 @@
 | REQ-13 | Achar o hub automaticamente na rede, com alternativa de digitar o endereço | feito (descoberta nativa + IP manual) |
 | REQ-14 | Modo demonstração sem hub | **oculto da interface**; o código permanece como dublê de testes |
 | REQ-15 | O IP não aparece na tela. O **Wi-Fi** (pelo nome) é o título do grupo "Hubs encontrados" e cada **ar-condicionado** aparece pelo **nome** (ex.: ArCondicionado_Sala; ArCondicionado_Quarto) | Wi-Fi: validado no celular; nome do ar no dropdown: escrito; iPhone: Wi-Fi genérico "Rede Wi-Fi" |
-| REQ-21 | **Mais de um ar-condicionado no mesmo Wi-Fi**: dropdown pelo nome do ar na tela inicial, com **Conectar**; cada aparelho tem um **id** estável; o último ar usado vem pré-selecionado (mesmo se o IP mudar); simulado com `--acs N` (ArCondicionado_1..N) | escrito; hub testado com 2 ares reais; tela não compilada aqui |
-| REQ-16 | Votar com botões **−** e **+** e o valor no meio, confirmado por um **Ok**, em °C ou °F | escrito; |
+| REQ-16 | Votar com botões **−** e **+** e o valor no meio, confirmado por um **Ok**, em °C ou °F | escrito |
 | REQ-17 | **Notificação removível** com o **número a votar** em destaque, botões **－ ＋ OK** (− e + mudam o número; OK confirma), visível na tela de bloqueio; **sem interruptor no app** | escrita (Android); depende da compilação/1ª execução |
 | REQ-18 | Rodapé pequeno "Developed by @ianmarco" nas telas | feito (`AppFooter`) |
 | REQ-19 | Na tela de votação, uma **seta para a esquerda** (e o botão voltar do sistema) leva à tela de procurar o sinal Wi-Fi | feito |
-| REQ-20 | Confirmação do voto: o aviso **"Voto registrado"** aparece **ao lado do "Seu voto"**, deslizando da esquerda para a direita (entra rápido, fica parado 2 s, sai pela direita), **sem cobrir o botão Ok** | escrito; testado por posição em 4 instantes (widget test, não rodado aqui) |
+| REQ-20 | Confirmação do voto: o aviso **"Voto registrado"** aparece **ao lado do "Seu voto"**, deslizando da esquerda para a direita (entra rápido, fica parado 2 s, sai pela direita), **sem cobrir o botão Ok** | escrito; testado por posição em 4 instantes (widget test) |
+| REQ-21 | **Mais de um ar-condicionado no mesmo Wi-Fi**: dropdown pelo nome do ar na tela inicial, com **Conectar**; cada aparelho tem um **id** estável; o último ar usado vem pré-selecionado (mesmo se o IP mudar); simulado com `--acs N` (ArCondicionado_1..N) | escrito; hub testado com 2 ares reais;  |
 
 
 ## Mapa de arquivos (Arquitetura):
@@ -116,7 +116,7 @@ Com o celular conectado via USB e **no mesmo Wi-Fi do PC** (evite redes de convi
 ## Glossário:
 - **Hub**: programa pequeno que roda num computador ligado ao mesmo Wi-Fi do ar-condicionado. Recebe os votos dos celulares, confere se quem votou está na rede, calcula a média e manda o resultado ao ar. O app só mostra telas e envia votos.
 - **Setpoint**: a temperatura-alvo final enviada ao ar-condicionado.
-- **Outlier**: voto muito distante dos demais, descartado do cálculo sem ser exibido. Isso impossibilita o uso mal intencionado considerando a opinião da maioria como uma "verdade". Um voto fora da curva poderia influenciar na média com força desporporcional.
+- **Outlier**: voto muito distante dos demais, descartado do cálculo sem ser exibido. Isso impossibilita o uso mal intencionado considerando a opinião da maioria como uma "verdade". Um voto fora da curva poderia influenciar na média com força desproporcional.
 - **Adaptador**: peça que "traduz" o comando do sistema para um modelo específico de ar. Parte a ser trabalhada com um aparelho real.
 - **mDNS/Bonjour**: forma de dispositivos se anunciarem na rede local ("estou aqui, neste endereço") sem ninguém digitar IP.
 - **Modo demonstração**: o app simula um hub dentro dele mesmo, sem rede. *Oculto da interface; usado nos testes.*
