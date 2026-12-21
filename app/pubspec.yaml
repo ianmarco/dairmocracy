@@ -1,0 +1,33 @@
+name: dairmocracy
+description: dAIRmocracy - vote na temperatura do ar-condicionado do seu ambiente.
+publish_to: "none"
+version: 0.1.0+1
+
+environment:
+  sdk: ">=3.13.0 <4.0.0"
+  flutter: ">=3.47.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  # Material saiu do SDK a partir do Flutter 3.47 e virou este pacote (ADR-24).
+  material_ui: ^1.4.0
+  # Descoberta do hub na rede usando a API NATIVA do sistema (NsdManager no Android,
+  # Bonjour no iOS). Evita o entitlement especial de multicast da Apple (TODO-11).
+  nsd: ^4.0.0
+  # Guarda o código anônimo do eleitor e o último hub usado.
+  shared_preferences: ^2.2.0
+  # Notificação de acompanhamento com botões − e + (ADR-30). A 23.x exige compileSdk 37,
+  # desugaring e POST_NOTIFICATIONS: tools/apply_platform_config.py cuida disso.
+  flutter_local_notifications: ^23.0.4
+  # Nome da rede Wi-Fi mostrado nas telas (Android; ADR-32). Ambos gratuitos e de código aberto.
+  network_info_plus: ^8.2.2
+  permission_handler: ^13.1.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+
+flutter:
+  uses-material-design: true

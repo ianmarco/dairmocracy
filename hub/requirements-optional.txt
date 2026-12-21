@@ -1,0 +1,3 @@
+# Opcional: descoberta automática do hub na rede (mDNS/Bonjour).
+# Sem isto o hub funciona normalmente e o app usa o IP digitado.
+zeroconf>=0.130

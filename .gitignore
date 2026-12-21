@@ -1,0 +1,26 @@
+﻿# Flutter / Dart
+app/build/
+app/.dart_tool/
+app/android/local.properties
+app/android/.gradle/
+app/ios/Flutter/Generated.xcconfig
+app/coverage/
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+
+# Segredos e variáveis locais
+.env
+*.key
+*.pem
+*.jks
+*.keystore
+
+# Editores / SO
+.vscode/
+.idea/
+Thumbs.db
